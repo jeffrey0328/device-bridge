@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Windows Vision · 网页只读核验",
+  "version": "2.0.1",
+  "description": "为本机 Device Bridge 提供可选的网页和编辑器只读核验。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsNerAUJQuFFPy7AAXmt6mSQXM+wrMUAT8UGyP21P4r0Q/Ug9gEzoDeYJn0o4FGNa61YVEeYPYo4tP5gKEO7LrR6m2xlZm0uxMh++Dp+X1HFhHzww6zeZUrfuPRore4TnVWxbiCVCsJQhiT8eNVDthXl6rE6m/hTVrls9eieFmUp1mT0WHlVyR1JniDCQw10Oi8q6lOreELASMUdoaFxcde1HRDIrwkbnxJZp26MDiqvanGiMp+obDRd718cL87x2HT3gBpCRhmHOsn3lgUta/PJNHzzti3kXY3aQtosLGyW0oRfHeMORQqGGcEMDuH0vJqWAT+0I8yyyZBIc8IlxLQIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Windows Vision · 本机后台连接"
+  }
+}

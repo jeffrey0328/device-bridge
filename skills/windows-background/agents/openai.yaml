@@ -1,0 +1,4 @@
+interface:
+  display_name: "软件操作"
+  short_description: "用 Freefall 连续操作授权的前台应用，独立核对窗口结果"
+  default_prompt: "请用 $windows-background 核对窗口，把目标、授权范围和判断标准一次交给 Skydive，让它自主连续操作，完成后核验并断开。"

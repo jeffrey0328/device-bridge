@@ -1,0 +1,20 @@
+{
+  "name": "device-bridge-local",
+  "interface": {
+    "displayName": "Device Bridge 本地工具"
+  },
+  "plugins": [
+    {
+      "name": "device-bridge",
+      "source": {
+        "source": "local",
+        "path": "."
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

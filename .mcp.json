@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "device-bridge": {
+      "type": "stdio",
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/WindowsVision.exe",
+      "args": []
+    }
+  }
+}
