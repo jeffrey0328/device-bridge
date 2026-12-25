@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "device-bridge": {
+      "command": "dotnet",
+      "args": [
+        "./bin/WindowsVision.dll"
+      ],
+      "cwd": ".",
+      "tool_timeout_sec": 70
+    }
+  }
+}

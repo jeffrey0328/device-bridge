@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+<UseWPF>true</UseWPF>
+<OutputType>Exe</OutputType>
+<ImplicitUsings>enable</ImplicitUsings>
+<Nullable>enable</Nullable>
+<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+<NuGetAudit>false</NuGetAudit>
+<WindowsSdkPackageVersion>10.0.19041.57</WindowsSdkPackageVersion>
+</PropertyGroup>
+<ItemGroup>
+  <Content Include="../freefall/*" Link="freefall/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="'$(PublishSingleFile)' != 'true'" />
+</ItemGroup>
+</Project>

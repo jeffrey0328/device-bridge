@@ -1,0 +1,8 @@
+{
+  "name": "device-bridge",
+  "version": "2.0.1",
+  "description": "用 Freefall 和 Skydive 连续操作 Windows 应用及网页，支持追加指令、停止和独立窗口核验。",
+  "author": {
+    "name": "Device Bridge local project"
+  }
+}
