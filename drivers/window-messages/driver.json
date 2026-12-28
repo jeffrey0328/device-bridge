@@ -1,0 +1,10 @@
+{
+  "id": "window-messages",
+  "name": "Window messages",
+  "description": "Posts clicks and characters to one visible browser window. Suits pages in the user's signed-in browser.",
+  "command": ["{python}", "driver.py"],
+  "targets": ["window"],
+  "actions": ["click", "type", "key", "scroll", "drag"],
+  "keys": ["Enter", "Backspace", "Delete", "Home", "End", "Left", "Right", "Up", "Down", "PageUp", "PageDown", "Escape", "Tab"],
+  "needs_visible": true
+}

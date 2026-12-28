@@ -1,0 +1,10 @@
+{
+  "id": "background-browser",
+  "name": "Background browser",
+  "description": "A browser without a window and with its own profile. The user signs in once per site.",
+  "command": ["{python}", "driver.py"],
+  "targets": ["page"],
+  "actions": ["click", "type", "key", "scroll", "drag"],
+  "keys": ["Enter", "Backspace", "Delete", "Home", "End", "Left", "Right", "Up", "Down", "PageUp", "PageDown", "Escape", "Tab", "Ctrl+A", "Ctrl+Z", "Ctrl+Home", "Ctrl+End"],
+  "needs_visible": false
+}

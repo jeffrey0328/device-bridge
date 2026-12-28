@@ -1,4 +1,4 @@
 interface:
   display_name: "网页操作"
-  short_description: "用 Freefall 连续操作 Edge 或 Chrome，独立复核网页结果"
-  default_prompt: "请用 $edge-background 核对网页，把目标、授权范围和判断标准一次交给 Skydive，让它自主连续操作，完成后核验并断开。"
+  short_description: "前台可见或后台操作网页，由用户选择，核对保存结果"
+  default_prompt: "请用 $edge-background 先确认前台还是后台，再核对网页、授权范围和判断标准，按要求操作并独立核验结果。"

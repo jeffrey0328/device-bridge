@@ -1,0 +1,10 @@
+{
+  "id": "cua-driver",
+  "name": "Cua Driver",
+  "description": "Ordinary desktop programs through their accessible controls. Needs cua-driver.exe on this computer.",
+  "command": ["{python}", "driver.py"],
+  "targets": ["window"],
+  "actions": ["click", "type", "key", "scroll"],
+  "keys": ["Enter", "Backspace", "Delete", "Home", "End", "Left", "Right", "Up", "Down", "PageUp", "PageDown", "Escape", "Tab"],
+  "needs_visible": false
+}

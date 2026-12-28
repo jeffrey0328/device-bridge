@@ -12,6 +12,8 @@ partial class Program {
  [DllImport("user32")] static extern bool IsWindowVisible(nint h);
  [DllImport("user32")] static extern uint GetWindowThreadProcessId(nint h,out int pid);
  [DllImport("user32")] static extern nint GetAncestor(nint h,int flag);
+ [DllImport("user32")] static extern bool IsWindowEnabled(nint h);
+ [DllImport("user32")] static extern nint GetWindow(nint h,uint what);
  [DllImport("dwmapi")] static extern int DwmGetWindowAttribute(nint h,int attr,out Box rect,int bytes);
  [DllImport("wtsapi32.dll",CharSet=CharSet.Unicode)]static extern bool WTSQuerySessionInformationW(nint server,int sid,int info,out nint data,out int size);
  [DllImport("wtsapi32.dll")]static extern void WTSFreeMemory(nint data);

@@ -1,22 +1,50 @@
 # Device Bridge
 [English](README-EN.md)
 
-Windows x64 本机插件。用 Freefall 0.18.1 接入 Skydive，持续看主屏并操作应用或网页。需要有访问权限的账号和网络。运行包中含第三方程序和许可，详见 [Freefall](freefall/README.md)。
+Windows x64 本机插件，让 AI 操作网页和桌面软件，同时不占用你的鼠标、键盘和前台窗口。
+
+## 两种网页操作方式
+
+| 方式 | 你看到什么 | 登录 |
+|---|---|---|
+| 前台（`visible`） | 你自己的浏览器里多一个窗口，能实时看到过程 | 沿用现有登录 |
+| 后台（`background`） | 没有窗口 | 单独的配置，每个网站登录一次 |
+
+由你决定用哪一种。没说清楚时 AI 会先问，不会自己选。桌面软件直接在原窗口里操作。
+
+## 结构
+
+| 层 | 位置 | 换技术时 |
+|---|---|---|
+| 统一接口 | `src/Control.cs` 和 `control_*` 工具 | 不变 |
+| 安全检查 | `control/safety.py`、`control/host.py` | 不变 |
+| 驱动 | [`drivers`](drivers/README.md) | 增加或替换文件夹 |
+| 视觉模型 | `control/models.json` | 改配置 |
+
+现有三个驱动：直接向浏览器窗口发消息、无窗口浏览器、[Cua Driver](https://github.com/trycua/cua)。系统会让每个驱动评估目标，自动选最合适的。驱动要在本机通过不抢键鼠的准入测试才能启用，做不到的操作会明确拒绝。
 
 ## 使用
 
-按[安装方法](portable/INSTALL.md)加载插件。应用任务看[软件操作](skills/windows-background/SKILL.md)，网页任务看[网页操作](skills/edge-background/SKILL.md)。助手从业务要求中提取目标、授权范围和判断标准，一次交给 Skydive。由它自己选择操作方法，正常步骤不用停下来等回复。
+见[安装方法和接口索引](portable/INSTALL.md)、[网页操作](skills/edge-background/SKILL.md)和[软件操作](skills/windows-background/SKILL.md)。
 
-| 目标 | 工具 |
-|---|---|
-| 连接并执行 | `freefall_start`，真实任务共享整个主屏并使用前台输入，`sandbox` 只使用虚拟画面 |
-| 同一连接中干预 | `freefall_status` 看进度，`freefall_send` 追加指令，`freefall_stop` 断开 |
-| 独立核验 | `app_` 和 `web_` 工具定位窗口、按授权切前台、查看画面和状态；可选扩展只读 |
+一次控制一个目标。你点进目标窗口就等于接管，AI 会停下。整项委托会把目标画面发给选定的模型服务，不含浏览器标签、地址栏和收藏夹。模型说完成不算数，保存结果要重新打开核对。
 
-一次仅允许一个桥接会话，默认 120 秒，最长 900 秒。主屏授权不等于单窗口隔离。回复是画面标注，保存或发送成功要回读。旧版直接写入工具已移除，依赖它们的脚本需迁移。需要立即停止时连按两次 Esc。
+## 已知限制
+
+- 前台方式要求窗口露出一部分，不能最小化，不支持 Ctrl 组合键。
+- 部分桌面软件不接受后台快捷键、拖动或自绘画面上的操作。
 
 ## 开发与验证
 
-用 .NET 9、PowerShell、Node.js 和 Python。在插件根目录运行 `./publish.ps1` 生成 `bin` 和 `dist/runtime`。执行 `python tests/groups.py`、`python tests/clients.py`、`python tests/flight.py dist/runtime/WindowsVision.exe` 和 `node --test tests/*.test.cjs`。会话测试加 `--sandbox` 时使用真实订阅。`python package.py` 生成并验证 ZIP、MCPB 和校验清单。
+用 .NET 9、PowerShell 和 Python。`./publish.ps1` 生成 `bin` 和 `dist/runtime`。
+
+```powershell
+dotnet build tests/harness/BgHarness.csproj -c Release -o tests/harness/bin/run
+python tests/groups.py bin/WindowsVision.exe
+python tests/clients.py bin/WindowsVision.exe
+& "$env:LOCALAPPDATA\WindowsVisionMcp\control\Scripts\python.exe" -B tests/drivers.py
+python tests/task.py background qwen4-35b-a3b   # 使用模型额度
+python package.py
+```
 
 根目录 `plugin.json` 和 `mcp.json` 为便携规范，`.codex-plugin`、`.claude-plugin` 和 `.mcp.json` 为适配入口。配置测试核验生成的本机命令和协议，不代表已在所有客户端界面实测。

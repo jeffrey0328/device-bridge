@@ -1,7 +1,7 @@
 # Windows application control
 [中文](README.md)
 
-Skydive watches the primary display and works continuously in the authorized window.
+Follow the requested method in the authorized window and verify the result.
 
 ## Install
 
@@ -9,13 +9,13 @@ Ask the current assistant:
 
 ```text
 Repo: local device-bridge package, no separate repository.
-Steps: load windows-background, check Freefall status and verify read-only tools.
+Steps: load windows-background, check window inspection capabilities and authorization.
 ```
 
 ## Features
 
-- Locate and activate an authorized window.
-- Delegate the goal and decision criteria once. Skydive chooses the actions. Progress reads do not pause execution; unresolved exceptions, required checkpoints or user intervention can.
+- Locate an authorized window and operate it in place, without taking your pointer or keyboard.
+- Establish the goal and decision criteria. Stop on a focus change, checkpoint or user takeover.
 - Check results and record a window on request.
 
 ## How to use

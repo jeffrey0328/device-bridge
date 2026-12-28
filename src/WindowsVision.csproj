@@ -9,7 +9,4 @@
 <NuGetAudit>false</NuGetAudit>
 <WindowsSdkPackageVersion>10.0.19041.57</WindowsSdkPackageVersion>
 </PropertyGroup>
-<ItemGroup>
-  <Content Include="../freefall/*" Link="freefall/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="'$(PublishSingleFile)' != 'true'" />
-</ItemGroup>
 </Project>

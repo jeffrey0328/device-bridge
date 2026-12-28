@@ -26,8 +26,9 @@ if __name__=='__main__':
     alltools=run(file)
     web=run(file,'web')
     app=run(file,'app')
-    shared={'freefall_'+name for name in ('start','send','status','stop')}
-    assert len(app)==12 and len(web)==19 and web|app==alltools and web&app==shared
+    shared={'control_'+name for name in ('drivers','open','observe','act','task','status','stop','close')}
+    assert len(app)==15 and len(web)==19 and web|app==alltools and web&app==shared
+    assert not any(t.startswith(('freefall_','vision_')) for t in alltools)
     for g,tools in [('web',web),('app',app)]:
         assert all(x.startswith(g+'_') for x in tools-shared)
-        assert {g+'_'+s for s in ('focus','frame','preview_start','preview_read','preview_stop')}<=tools
+        assert {g+'_'+s for s in ('frame','preview_start','preview_read','preview_stop')}<=tools

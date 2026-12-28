@@ -30,7 +30,7 @@ def main():
  if not activity(a.activity,a.pid,a.hwnd,time.time()):p.error('No current operation for this exact window')
  from PIL import Image
  import imageio_ffmpeg
-  server=next((f for f in [root/'bin/WindowsVision.exe',root/'WindowsVision.exe',root/'dist/runtime/WindowsVision.exe'] if f.exists()),None)
+ server=next((f for f in [root/'bin/WindowsVision.exe',root/'WindowsVision.exe',root/'dist/runtime/WindowsVision.exe'] if f.exists()),None)
  if not server:raise RuntimeError('No local Windows Vision server')
  args={k:v for k,v in vars(a).items() if k not in ('seconds','output','activity','fps')}
  cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-n','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{a.width}x{a.height}','-r',str(a.fps),'-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-movflags','+faststart',str(dest)]
