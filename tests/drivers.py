@@ -259,6 +259,9 @@ def main():
                 admit(info, url)
                 print(info["id"], "PASS")
             except Exception as e:
+                if "is not installed" in str(e):
+                    print(info["id"], "SKIP", str(e)[:200])
+                    continue
                 failed += 1
                 import traceback
                 frames = [f"{Path(f.filename).name}:{f.lineno}" for f in traceback.extract_tb(e.__traceback__)]
