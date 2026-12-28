@@ -3,6 +3,42 @@
 
 Windows x64 本机插件，让 AI 操作网页和桌面软件，同时不占用你的鼠标、键盘和前台窗口。
 
+## 安装
+
+以下步骤从仓库安装，可以直接交给能运行命令的 AI 执行。已有安装包时改看[安装方法](portable/INSTALL.md)，不用编译主程序。
+
+**1. 准备环境**：64 位 Windows 10 或 11、Edge、Git、[.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) 和 Python 3.11 以上。用 `dotnet --list-sdks` 和 `python --version` 确认。
+
+**2. 编译并测试**：放在准备长期保留的文件夹里，在 PowerShell 中依次运行：
+
+```powershell
+git clone https://github.com/jeffrey0328/device-bridge.git
+cd device-bridge
+Set-ExecutionPolicy -Scope Process Bypass -Force
+./build.ps1
+python -m venv "$env:LOCALAPPDATA\WindowsVisionMcp\control"
+$py = "$env:LOCALAPPDATA\WindowsVisionMcp\control\Scripts\python.exe"
+& $py -m pip install pillow==12.2.0 playwright==1.66.0
+dotnet build tests/harness/BgHarness.csproj -c Release -o tests/harness/bin/run
+& $py -B tests/drivers.py
+```
+
+`Set-ExecutionPolicy` 只对当前窗口生效，用来允许运行编译脚本。最后一步是准入测试，约一分钟，会短暂显示几个测试窗口，不使用你的鼠标键盘。期间不要点进或挡住测试窗口。`background-browser` 和 `window-messages` 应显示 `PASS`；没装 Cua Driver 时 `cua-driver` 显示 `SKIP`，不影响操作网页。显示 `FAIL` 的驱动不会启用，重跑仍失败时先看给出的原因。
+
+**3. 接入 AI 软件**，二选一，不要重复添加：
+
+- 软件支持插件时，导入整个文件夹，技能会一起加载。
+- 否则运行 `./bin/WindowsVision.exe --configure <软件>` 预览，确认后加 `--apply`。可用名称见[安装方法](portable/INSTALL.md)。技能在 `skills` 文件夹，另行导入。
+
+**4. 确认**：重新连接后应有 26 个工具。调用 `control_drivers`，至少两个驱动的 `verified` 为 `true`。
+
+**可选**
+
+- 操作桌面软件：安装 Cua Driver，再重跑准入测试。
+- 让视觉模型独立完成整项任务：配置模型密钥。不配置也能按名字或截图逐步操作。
+
+两项的做法都在[安装方法](portable/INSTALL.md)的“控制环境”。更新时 `git pull` 后重新编译，再跑一遍准入测试。
+
 ## 两种网页操作方式
 
 | 方式 | 你看到什么 | 登录 |

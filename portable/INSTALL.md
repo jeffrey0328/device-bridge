@@ -1,5 +1,7 @@
 # Device Bridge 3.0.0 · Windows x64
 
+本页适用于安装包；从仓库安装先看 README 的“安装”。
+
 解压整个 ZIP 到长期保留的目录。MCPB 的运行目录是 `server`。本机 stdio 服务带 .NET 运行时，控制功能另需 Python 3.11 以上。
 
 ## 加载方式
