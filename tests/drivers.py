@@ -1,5 +1,7 @@
 """Admission test for control drivers: real work on throwaway targets while a monitor watches the user's input and focus.
-A driver becomes usable on this computer only after it passes. Run: python tests/drivers.py [driver-id ...]"""
+A driver becomes usable on this computer only after it passes. Run: python tests/drivers.py [--window WxH] [--scale PERCENT] [driver-id ...]"""
+import argparse
+import functools
 import http.server
 import json
 import os
@@ -72,8 +74,7 @@ def act(session, **a):
     assert reply["status"] == "sent", (a, reply)
 
 
-def page_work(session, url):
-    k = win.user.GetDpiForWindow(host.sessions[session].hwnd) / 96 if host.sessions[session].kind == "window" else 1
+def page_work(session, url, k=1):
     at = lambda x, y: dict(x=round(x * k), y=round(y * k))
 
     def save():
@@ -111,21 +112,22 @@ def page_work(session, url):
     return at
 
 
-def window_browser(info, url):
+def window_browser(info, url, size, scale):
     quiet = subprocess.STARTUPINFO()
     quiet.dwFlags, quiet.wShowWindow = 1, 4
     subprocess.Popen([str(EDGE), "--user-data-dir=" + str(WORK / "edge"), "--no-first-run", "--no-default-browser-check", "--disable-sync",
-                      "--new-window", url], startupinfo=quiet)
+                      *([f"--force-device-scale-factor={scale}"] if scale else []), "--new-window", url], startupinfo=quiet)
     hwnd = wait(lambda: next((h for h in win.top_windows() if TITLE in win.title_of(h)), None), 20)
     pid = win.pid_of(hwnd)
     left = win.user.GetSystemMetrics(0) if win.user.GetSystemMetrics(80) > 1 and win.user.GetSystemMetrics(76) >= 0 else 0
-    win.user.SetWindowPos(hwnd, None, left + 300, 120, 1000, 700, 0x50)
+    k = scale or win.user.GetDpiForWindow(hwnd) / 96
+    win.user.SetWindowPos(hwnd, None, left + 300, 120, round(size[0] * k), round(size[1] * k), 0x50)
     cover = None
     try:
         time.sleep(1.2)
         s = host.handle("control_open", dict(commit=True, hwnd=hwnd, pid=pid, title=TITLE, driver=info["id"], unverified=True))["session"]
         begin = marker()
-        at = page_work(s, url)
+        at = page_work(s, url, k)
         refused(lambda: host.handle("control_act", dict(session=s, commit=True, type="click", x=300, y=-20)), "page area")
         refused(lambda: host.handle("control_act", dict(session=s, commit=True, type="key", key="ctrl+a")), "Not available")
         # An unsaved page must not disappear: the prompt is reported and answered, and the work survives.
@@ -224,12 +226,12 @@ def interference(events, begin, end, pid):
     assert summary["unexplainedCursorTicks"] <= max(8, summary["ticks"] // 100), "Pointer moved without the user"
 
 
-def admit(info, url):
+def admit(info, url, window, scale):
     log = WORK / (info["id"] + "-monitor.jsonl")
     monitor = subprocess.Popen([str(HARNESS), "monitor", str(log), "170"])
     try:
         time.sleep(1.2)
-        test = background if "page" in info["targets"] else window_browser if info["needs_visible"] else program
+        test = background if "page" in info["targets"] else functools.partial(window_browser, size=window, scale=scale) if info["needs_visible"] else program
         begin, end, pid = test(info, url)
     finally:
         for s in host.sessions.values():
@@ -246,17 +248,38 @@ def admit(info, url):
     host.VERIFIED.write_text(json.dumps(passed, indent=1), "utf-8")
 
 
+def window_size(text):
+    width, height = (int(v) for v in text.lower().split("x"))
+    if width < 700 or height < 450:
+        raise argparse.ArgumentTypeError("the test page needs at least 700x450")
+    return width, height
+
+
+def scale_factor(text):
+    percent = float(text.rstrip("%"))
+    if not 100 <= percent <= 500:
+        raise argparse.ArgumentTypeError("scale is a percentage from 100 to 500")
+    return percent / 100
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Admission test for control drivers.")
+    parser.add_argument("drivers", nargs="*", metavar="driver-id")
+    parser.add_argument("--window", type=window_size, default=(1000, 700), metavar="WxH",
+                        help="visible test window size at 100%% scaling (default 1000x700)")
+    parser.add_argument("--scale", type=scale_factor, metavar="PERCENT",
+                        help="render the visible test window at this scaling (default: the display's)")
+    options = parser.parse_args()
     site = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Site)
     threading.Thread(target=site.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{site.server_port}/"
     failed = 0
     try:
         for info in host.drivers().values():
-            if sys.argv[1:] and info["id"] not in sys.argv[1:]:
+            if options.drivers and info["id"] not in options.drivers:
                 continue
             try:
-                admit(info, url)
+                admit(info, url, options.window, options.scale)
                 print(info["id"], "PASS")
             except Exception as e:
                 if "is not installed" in str(e):
