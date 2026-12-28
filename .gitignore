@@ -3,3 +3,5 @@ src/obj/
 /bin/
 *.user
 __pycache__/
+tests/harness/bin/
+tests/harness/obj/

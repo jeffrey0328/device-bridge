@@ -18,7 +18,9 @@ def check(command,protocol):
     a,b,c,d,e=map(json.loads,proc.stdout.splitlines())
     if meta:assert protocol in a['result']['supportedVersions'] and b['result']['resultType']=='complete'
     else:assert protocol==a['result']['protocolVersion']
-    assert len(b['result']['tools'])==27 and not c['result']['isError'] and d['result']['isError']
+    assert len(b['result']['tools'])==26 and not c['result']['isError'] and d['result']['isError']
+    assert not any(x in a['result']['instructions'].lower() for x in ('journal','freefall','skydive','deepseek','qwen','cua','playwright','extension'))
+    assert not next(t for t in b['result']['tools'] if t['name']=='control_act')['annotations']['readOnlyHint']
     assert e['error']['code']==-32022
 for v in ('2024-11-05','2025-03-26','2025-06-18','2025-11-25','2026-07-28'):check([exe],v)
 print('Protocol smoke tests passed')

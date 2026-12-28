@@ -1,7 +1,7 @@
 # Browser control
 [中文](README.md)
 
-Skydive operates a foreground Edge or Chrome page continuously without a browser extension.
+Operate web pages in a browser window you can watch, or in the background without a window. You choose; neither takes your pointer or keyboard.
 
 ## Install
 
@@ -9,14 +9,16 @@ Ask the current assistant:
 
 ```text
 Repo: local device-bridge package, no separate repository.
-Steps: load edge-background, check Freefall status and verify the read-only web tools.
+Steps: load edge-background, check page inspection capabilities and authorization.
 ```
 
 ## Features
 
+- Follow your choice of visible or background, and ask when it is unclear.
 - Verify the address and current document.
-- Delegate the goal and decision criteria once. Skydive chooses the actions. Progress reads do not pause execution; unresolved exceptions, required checkpoints or user intervention can.
-- Inspect the window independently or use the optional read-only extension for full text.
+- Establish the goal and decision criteria. Stop on a page change, checkpoint or user takeover.
+- Verify saved results independently, distinguishing visible content from full-text comparisons.
+- For an authorized two-save test, remove only the entry from this run and verify the original after reopening.
 
 ## How to use
 

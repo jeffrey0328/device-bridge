@@ -1,0 +1,29 @@
+[
+  {
+    "id": "qwen4-35b-a3b",
+    "endpoint": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
+    "model": "qwen4-35b-a3b",
+    "key": "QWEN4_API_KEY",
+    "key_file": "qwen4.json",
+    "coords": "pixel",
+    "options": { "temperature": 0.1, "enable_thinking": false }
+  },
+  {
+    "id": "deepseek-flash",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "key": "DEEPSEEK_API_KEY",
+    "key_file": "deepseek.json",
+    "coords": "normalized",
+    "options": { "temperature": 0.1, "thinking": { "type": "disabled" } }
+  },
+  {
+    "id": "gpt-5.6-luna",
+    "endpoint": "https://aihubmix.com/v1/chat/completions",
+    "model": "gpt-5.6-luna",
+    "key": "AIHUBMIX_API_KEY",
+    "key_file": "aihubmix.json",
+    "coords": "pixel",
+    "options": {}
+  }
+]

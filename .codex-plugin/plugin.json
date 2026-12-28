@@ -1,12 +1,12 @@
 {
   "name": "device-bridge",
-  "version": "2.0.1",
-  "description": "用 Freefall 和 Skydive 连续操作 Windows 应用及网页，支持追加指令、停止和独立窗口核验。",
+  "version": "3.0.0",
+  "description": "让 AI 在不占用鼠标键盘的情况下操作网页和 Windows 软件，网页可选前台或后台，控制技术可替换。",
   "skills": "./skills/",
   "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "Device Bridge",
-    "shortDescription": "Freefall 实时操作和独立窗口核验。",
+    "shortDescription": "不占用键鼠地操作网页和桌面软件。",
     "category": "Productivity"
   }
 }
